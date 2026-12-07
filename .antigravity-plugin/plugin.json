@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "garmlink",
+  "displayName": "garmlink",
+  "version": "1.0.0",
+  "description": "Garmin watch data for AI assistants: activities, sleep, HRV, recovery. Never writes to Garmin.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "How did I sleep this week, and how is my HRV trending?",
+    "Summarize my training over the last four weeks.",
+    "Am I recovered enough for a hard session today?"
+  ],
+  "author": {
+    "name": "garmlink",
+    "url": "https://garmlink.ai"
+  },
+  "homepage": "https://garmlink.ai",
+  "repository": "https://github.com/garmlink/garmlink.ai",
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "garmlink": {
+      "type": "http",
+      "url": "https://api.garmlink.ai/mcp"
+    }
+  }
+}

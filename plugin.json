@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "garmlink",
+  "version": "1.0.0",
+  "description": "Garmin watch data for AI assistants: activities, sleep, HRV, recovery. Never writes to Garmin.",
+  "author": {
+    "name": "garmlink",
+    "email": "support@garmlink.ai",
+    "url": "https://garmlink.ai"
+  },
+  "homepage": "https://garmlink.ai",
+  "repository": "https://github.com/garmlink/garmlink.ai",
+  "license": "MIT",
+  "keywords": ["garmin", "garmin connect", "running", "cycling", "sleep", "hrv", "training", "fitness", "mcp"]
+}

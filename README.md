@@ -29,14 +29,28 @@
 
 Any other client that can add a remote MCP server over Streamable HTTP with OAuth works the same way.
 
-The site and every guide are also available in [French](https://garmlink.ai/fr), [German](https://garmlink.ai/de), [Spanish](https://garmlink.ai/es) and [Italian](https://garmlink.ai/it).
+The site and every guide are also available in [French](https://garmlink.ai/fr), [German](https://garmlink.ai/de), [Spanish](https://garmlink.ai/es), [Italian](https://garmlink.ai/it), [Portuguese](https://garmlink.ai/pt), [Dutch](https://garmlink.ai/nl), [Japanese](https://garmlink.ai/ja) and [Polish](https://garmlink.ai/pl).
+
+## Install as a plugin
+
+This repository is also a ready-made plugin for the assistants that have a plugin format. Each one installs the same two things: the connector address and a short usage guide for the assistant. You still sign in to garmlink, in your assistant, when it asks.
+
+| Assistant | Install |
+|---|---|
+| Claude Code | `/plugin marketplace add garmlink/garmlink.ai`, then `/plugin install garmlink@garmlink` |
+| Codex | `codex plugin marketplace add garmlink/garmlink.ai`, then pick garmlink in the plugin list |
+| Gemini CLI | `gemini extensions install https://github.com/garmlink/garmlink.ai` |
+| Antigravity | `agy plugin install https://github.com/garmlink/garmlink.ai` |
+| Cursor, Perplexity and any other loader of the [Agent Plugins](https://agent-plugins.org) format | Import this repository: `plugin.json` and `mcp.json` are at its root |
+
+The usage guide ([`skills/garmlink/SKILL.md`](skills/garmlink/SKILL.md)) is the same text the server serves as the resource `garmlink://skill`.
 
 ## What the assistant can read
 
-48 tools, 6 prompts and 4 resources; the full reference is at [garmlink.ai/docs/mcp](https://garmlink.ai/docs/mcp) and the machine-readable manifest at [api.garmlink.ai/manifest.json](https://api.garmlink.ai/manifest.json).
+46 tools, 6 prompts and 4 resources; the full reference is at [garmlink.ai/docs/mcp](https://garmlink.ai/docs/mcp) and the machine-readable manifest at [api.garmlink.ai/manifest.json](https://api.garmlink.ai/manifest.json).
 
 - **Activities and training sessions** — `garmlink_activities_list`, `garmlink_activity_get`, `garmlink_activities_get`, `garmlink_activity_timeseries`, `garmlink_activity_gpx`, `garmlink_session_analysis`, `garmlink_exercise_sets_get`, `garmlink_stats_summary`, `garmlink_weekly_totals_get`
-- **Sleep, recovery and daily health** — `garmlink_sleep_get`, `garmlink_hrv_get`, `garmlink_stress_get`, `garmlink_body_battery_get`, `garmlink_readiness_get`, `garmlink_heart_rate_get`, `garmlink_respiration_get`, `garmlink_spo2_get`, `garmlink_daily_summary_get`, `garmlink_daily_metric_get`, `garmlink_steps_get`, `garmlink_floors_get`, `garmlink_intensity_minutes_get`, `garmlink_hydration_get`, `garmlink_blood_pressure_get`, `garmlink_nutrition_get`, `garmlink_menstrual_get`
+- **Sleep, recovery and daily health** — `garmlink_sleep_get`, `garmlink_hrv_get`, `garmlink_stress_get`, `garmlink_body_battery_get`, `garmlink_readiness_get`, `garmlink_heart_rate_get`, `garmlink_respiration_get`, `garmlink_daily_summary_get`, `garmlink_daily_metric_get` (also where SpO2 and blood pressure are read), `garmlink_steps_get`, `garmlink_floors_get`, `garmlink_intensity_minutes_get`, `garmlink_hydration_get`, `garmlink_nutrition_get`, `garmlink_menstrual_get`
 - **Fitness and performance** — `garmlink_training_status_get`, `garmlink_vo2max_history`, `garmlink_fitness_age_get`, `garmlink_race_predictions_get`, `garmlink_endurance_score_get`, `garmlink_hill_score_get`, `garmlink_lactate_threshold_get`, `garmlink_running_tolerance_get`, `garmlink_personal_records_get`, `garmlink_zones_get`
 - **Body, gear and account** — `garmlink_body_composition_get`, `garmlink_weigh_ins_get`, `garmlink_gear_list`, `garmlink_devices_list`, `garmlink_profile_get`, `garmlink_solar_get`, `garmlink_golf_summary_get`, `garmlink_badges_get`, `garmlink_goals_get`, `garmlink_snapshot_get`
 - **Sync** — `garmlink_sync_status`, `garmlink_sync_refresh`
@@ -45,11 +59,11 @@ Every tool reads. The only one that contacts Garmin on demand is `garmlink_sync_
 
 ## Privacy
 
-- Your Garmin password is used once to sign in and is never stored; garmlink keeps only the access tokens Garmin returns, encrypted.
+- The access tokens Garmin returns are kept encrypted. So is your Garmin password, kept after every sign-in and used only to sign you back in by itself when Garmin ends the session and asks for no code. It is never logged.
 - An assistant sees your data only when it calls a garmlink tool, and only while you keep it connected.
 - The coach built into the dashboard, and the report emails if you turn them on, send the data they need to the AI providers named in the privacy policy.
 - garmlink does not train any model on your data and does not sell it.
-- Disconnecting Garmin in the dashboard stops the sync and deletes your synced data; deleting your account removes everything. Details: [privacy policy](https://garmlink.ai/privacy).
+- Disconnecting Garmin in the dashboard stops the sync and deletes your synced data and the stored password; deleting your account removes everything. Details: [privacy policy](https://garmlink.ai/privacy).
 
 ## Honest limits
 
@@ -72,4 +86,4 @@ Every tool reads. The only one that contacts Garmin on demand is `garmlink_sync_
 
 ## Support
 
-support@garmlink.ai · Garmin is a trademark of Garmin Ltd.; garmlink is independent and not affiliated with or endorsed by Garmin.
+support@garmlink.ai · The files in this repository are MIT-licensed ([LICENSE](LICENSE)); the hosted service is not open source · Garmin is a trademark of Garmin Ltd.; garmlink is independent and not affiliated with or endorsed by Garmin.

@@ -1,0 +1,15 @@
+{
+  "name": "garmlink",
+  "description": "garmlink: your Garmin data in Claude Code, read-only, over MCP.",
+  "owner": {
+    "name": "garmlink",
+    "email": "support@garmlink.ai"
+  },
+  "plugins": [
+    {
+      "name": "garmlink",
+      "source": "./",
+      "description": "Garmin watch data for AI assistants: activities, sleep, HRV, recovery. Never writes to Garmin."
+    }
+  ]
+}

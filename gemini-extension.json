@@ -1,0 +1,11 @@
+{
+  "name": "garmlink",
+  "version": "1.0.0",
+  "description": "Garmin watch data for AI assistants: activities, sleep, HRV, recovery. Never writes to Garmin.",
+  "mcpServers": {
+    "garmlink": {
+      "httpUrl": "https://api.garmlink.ai/mcp",
+      "oauth": { "enabled": true }
+    }
+  }
+}
