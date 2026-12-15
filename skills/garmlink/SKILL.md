@@ -48,7 +48,10 @@ more. Answer training/recovery questions from THIS data — never from guesses.
 ## Which tool for what
 
 - Workouts: `garmlink_activities_list` first — comparisons usually end there
-  (`brief`: `avg_pace` already written per km or per 100 m, or `avg_speed_kmh` for rides; max HR, SWOLF & strokes, cadence, power; `local_date`/`local_weekday` give the day where it happened). Any field named *Speed or *_mps is metres per second, never a pace. Splits and
+  (`brief`: `avg_pace` already written per km or per 100 m, or `avg_speed_kmh` for rides; max HR, SWOLF & strokes, cadence, power; `local_date`/`local_weekday` give the day where it happened). Any field named *Speed or *_mps is meters per second, never a pace. Every figure is metric:
+  quote it in the reader's units — when `garmlink_profile_get` shows `measurementSystem`
+  `statute_us` or `statute_uk` (the watch's own setting), write miles, min/mi and mph
+  (1 mi = 1.609344 km), and pounds too for `statute_us`. Splits and
   HR zones for several sessions: `garmlink_activities_get` (batch, one call;
   weather is opt-in via `include`). One session's intra-workout curves:
   `garmlink_activity_timeseries` (pace/HR/power over time).
@@ -56,7 +59,7 @@ more. Answer training/recovery questions from THIS data — never from guesses.
   of one sport, filter with `exact_type`: `type` matches loosely ("running"
   also returns a walk named "Running errands").
   Rows carry the `gear` Garmin links to the activity; `garmlink_gear_list` gives each
-  bike or pair of shoes with its outings and kilometres, and `gear` (a uuid or words of
+  bike or pair of shoes with its outings and kilometers, and `gear` (a uuid or words of
   its name) on `garmlink_activities_list` lists only the activities made with it.
 - Sleep & recovery: `garmlink_sleep_get` (stages, score, overnight HRV),
   `garmlink_hrv_get`, `garmlink_body_battery_get`, `garmlink_stress_get`,
