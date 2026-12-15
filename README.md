@@ -20,16 +20,23 @@
 | Gemini | Custom apps in the Gemini app (US for now), the Gemini CLI or Enterprise | [setup-gemini](https://garmlink.ai/help/setup-gemini) |
 | Le Chat (Mistral) | Custom MCP connector, added on the web — free plan included | [setup-le-chat](https://garmlink.ai/help/setup-le-chat) |
 | Grok | Custom connector on grok.com, from the web | [setup-grok](https://garmlink.ai/help/setup-grok) |
+| Cherry Studio | Open-source desktop app, with DeepSeek, Qwen, Kimi or any model that calls tools | [setup-cherry-studio](https://garmlink.ai/help/setup-cherry-studio) |
+| Chatbox | Desktop AI client, with DeepSeek, Qwen, Kimi or any model that calls tools | [setup-chatbox](https://garmlink.ai/help/setup-chatbox) |
+| LobeHub | Web, desktop or self-hosted, with DeepSeek, Qwen, Kimi or any model that calls tools | [setup-lobehub](https://garmlink.ai/help/setup-lobehub) |
 | Cursor | [`configs/cursor.json`](configs/cursor.json) → `~/.cursor/mcp.json` | [setup-cursor](https://garmlink.ai/help/setup-cursor) |
 | VS Code (GitHub Copilot, Agent mode) | [`configs/vscode.json`](configs/vscode.json) → `.vscode/mcp.json` | [setup-vscode](https://garmlink.ai/help/setup-vscode) |
 | Windsurf | [`configs/windsurf.json`](configs/windsurf.json) → `~/.codeium/windsurf/mcp_config.json` | [setup-windsurf](https://garmlink.ai/help/setup-windsurf) |
 | Antigravity | [`configs/antigravity.json`](configs/antigravity.json) → `~/.gemini/config/mcp_config.json`; sign in by pasting a code back | [setup-antigravity](https://garmlink.ai/help/setup-antigravity) |
 | Claude Code | [`configs/claude-code.sh`](configs/claude-code.sh) | [setup-claude-code](https://garmlink.ai/help/setup-claude-code) |
 | Codex | [`configs/codex.sh`](configs/codex.sh), or the app's MCP settings | [setup-codex](https://garmlink.ai/help/setup-codex) |
+| Qwen Code | Alibaba's open-source coding agent: one `qwen mcp add` command | [setup-qwen-code](https://garmlink.ai/help/setup-qwen-code) |
+| Kimi Code | Moonshot AI's coding agent: one entry in `mcp.json`, then `/mcp-config login` | [setup-kimi-code](https://garmlink.ai/help/setup-kimi-code) |
+| CodeBuddy | Tencent's coding agent: one `codebuddy mcp add` command | [setup-codebuddy](https://garmlink.ai/help/setup-codebuddy) |
+| TRAE | ByteDance's AI IDE: one entry in Settings > MCP, then a sign-in in the browser | [setup-trae](https://garmlink.ai/help/setup-trae) |
 
 Any other client that can add a remote MCP server over Streamable HTTP with OAuth works the same way.
 
-The site and every guide are also available in [French](https://garmlink.ai/fr), [German](https://garmlink.ai/de), [Spanish](https://garmlink.ai/es), [Italian](https://garmlink.ai/it), [Portuguese](https://garmlink.ai/pt), [Dutch](https://garmlink.ai/nl), [Japanese](https://garmlink.ai/ja) and [Polish](https://garmlink.ai/pl).
+The site and every guide are also available in [French](https://garmlink.ai/fr), [German](https://garmlink.ai/de), [Spanish](https://garmlink.ai/es), [Italian](https://garmlink.ai/it), [Portuguese](https://garmlink.ai/pt), [Dutch](https://garmlink.ai/nl), [Japanese](https://garmlink.ai/ja), [Polish](https://garmlink.ai/pl), [Korean](https://garmlink.ai/ko), [Traditional Chinese](https://garmlink.ai/zh), [Indonesian](https://garmlink.ai/id), [Thai](https://garmlink.ai/th), [Vietnamese](https://garmlink.ai/vi) and [Malay](https://garmlink.ai/ms).
 
 ## Install as a plugin
 
@@ -47,19 +54,21 @@ The usage guide ([`skills/garmlink/SKILL.md`](skills/garmlink/SKILL.md)) is the 
 
 ## What the assistant can read
 
-46 tools, 6 prompts and 4 resources; the full reference is at [garmlink.ai/docs/mcp](https://garmlink.ai/docs/mcp) and the machine-readable manifest at [api.garmlink.ai/manifest.json](https://api.garmlink.ai/manifest.json).
+50 tools, 6 prompts and 4 resources; the full reference is at [garmlink.ai/docs/mcp](https://garmlink.ai/docs/mcp) and the machine-readable manifest at [api.garmlink.ai/manifest.json](https://api.garmlink.ai/manifest.json).
 
 - **Activities and training sessions** — `garmlink_activities_list`, `garmlink_activity_get`, `garmlink_activities_get`, `garmlink_activity_timeseries`, `garmlink_activity_gpx`, `garmlink_session_analysis`, `garmlink_exercise_sets_get`, `garmlink_stats_summary`, `garmlink_weekly_totals_get`
 - **Sleep, recovery and daily health** — `garmlink_sleep_get`, `garmlink_hrv_get`, `garmlink_stress_get`, `garmlink_body_battery_get`, `garmlink_readiness_get`, `garmlink_heart_rate_get`, `garmlink_respiration_get`, `garmlink_daily_summary_get`, `garmlink_daily_metric_get` (also where SpO2 and blood pressure are read), `garmlink_steps_get`, `garmlink_floors_get`, `garmlink_intensity_minutes_get`, `garmlink_hydration_get`, `garmlink_nutrition_get`, `garmlink_menstrual_get`
-- **Fitness and performance** — `garmlink_training_status_get`, `garmlink_vo2max_history`, `garmlink_fitness_age_get`, `garmlink_race_predictions_get`, `garmlink_endurance_score_get`, `garmlink_hill_score_get`, `garmlink_lactate_threshold_get`, `garmlink_running_tolerance_get`, `garmlink_personal_records_get`, `garmlink_zones_get`
+- **Fitness and performance** — `garmlink_training_status_get`, `garmlink_vo2max_history`, `garmlink_fitness_age_get`, `garmlink_race_predictions_get`, `garmlink_endurance_score_get`, `garmlink_hill_score_get`, `garmlink_lactate_threshold_get`, `garmlink_running_tolerance_get`, `garmlink_personal_records_get`, `garmlink_zones_get`, `garmlink_abilities_get`, `garmlink_plan_get`
 - **Body, gear and account** — `garmlink_body_composition_get`, `garmlink_weigh_ins_get`, `garmlink_gear_list`, `garmlink_devices_list`, `garmlink_profile_get`, `garmlink_solar_get`, `garmlink_golf_summary_get`, `garmlink_badges_get`, `garmlink_goals_get`, `garmlink_snapshot_get`
 - **Sync** — `garmlink_sync_status`, `garmlink_sync_refresh`
+- **Friends** — `garmlink_friends_list` (who shares their data with you; the other read tools then take an optional `friend` argument)
+- **Feedback** — `garmlink_feedback_send`
 
-Every tool reads. The only one that contacts Garmin on demand is `garmlink_sync_refresh`, which asks garmlink to fetch your latest data, at most once every 15 minutes. garmlink never writes to your Garmin account.
+Every tool reads, except two. `garmlink_sync_refresh` is the only one that contacts Garmin on demand: it asks garmlink to fetch your latest data, at most once every 15 minutes. `garmlink_feedback_send` passes a message about garmlink itself (a feature you would like, something that does not work) to the garmlink team, and only after you agree to it. garmlink never writes to your Garmin account.
 
 ## Privacy
 
-- The access tokens Garmin returns are kept encrypted. So is your Garmin password, kept after every sign-in and used only to sign you back in by itself when Garmin ends the session and asks for no code. It is never logged.
+- The sign-in access Garmin grants (access tokens, or the web session's cookies, depending on the route) is kept encrypted. So is your Garmin password, kept after every sign-in and used only to sign you back in by itself when Garmin ends the session, or, in the background, to move an older account to the new type of sign-in session, and only when Garmin asks for no code. It is never logged.
 - An assistant sees your data only when it calls a garmlink tool, and only while you keep it connected.
 - The coach built into the dashboard, and the report emails if you turn them on, send the data they need to the AI providers named in the privacy policy.
 - garmlink does not train any model on your data and does not sell it.
